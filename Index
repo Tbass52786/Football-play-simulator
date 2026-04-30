@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GridIQ</title>
+  <style>
+    body { font-family: Arial; padding: 20px; background: #0b1f3a; color: white; }
+    h1 { text-align: center; }
+    select, input, button {
+      width: 100%; padding: 10px; margin: 10px 0; border-radius: 8px; border: none;
+    }
+    button { background: #28a745; color: white; font-weight: bold; }
+    .result { background: #13294b; padding: 15px; margin-top: 15px; border-radius: 10px; }
+  </style>
+</head>
+<body>
+
+<h1>🏈 GridIQ</h1>
+
+<label>Down</label>
+<select id="down">
+  <option>1</option><option>2</option><option>3</option><option>4</option>
+</select>
+
+<label>Yards to Go</label>
+<input id="distance" type="number" placeholder="e.g. 6">
+
+<label>Defense</label>
+<select id="defense">
+  <option>Cover 2</option>
+  <option>Cover 3</option>
+  <option>Man</option>
+  <option>Blitz Heavy</option>
+</select>
+
+<button onclick="getPlay()">Suggest Play</button>
+
+<div id="output"></div>
+
+<script>
+function getPlay() {
+  let down = document.getElementById("down").value;
+  let dist = parseInt(document.getElementById("distance").value);
+  let def = document.getElementById("defense").value;
+
+  let plays = [];
+
+  if (def === "Cover 2" && dist > 5) {
+    plays = [
+      {name: "Four Verticals", prob: 82},
+      {name: "Flood Concept", prob: 78},
+      {name: "Seam Route", prob: 80}
+    ];
+  } else if (def === "Blitz Heavy") {
+    plays = [
+      {name: "RB Screen", prob: 85},
+      {name: "Quick Slant", prob: 83},
+      {name: "Draw Play", prob: 75}
+    ];
+  } else if (def === "Man") {
+    plays = [
+      {name: "Mesh Concept", prob: 84},
+      {name: "Rub Route", prob: 82},
+      {name: "Slot Fade", prob: 76}
+    ];
+  } else {
+    plays = [
+      {name: "Stick Concept", prob: 75},
+      {name: "Inside Zone", prob: 72},
+      {name: "Play Action Pass", prob: 74}
+    ];
+  }
+
+  let html = "";
+  plays.forEach(p => {
+    html += `<div class="result">
+      <b>${p.name}</b><br>
+      Success Rate: ${p.prob}%
+    </div>`;
+  });
+
+  document.getElementById("output").innerHTML = html;
+}
+</script>
+
+</body>
+</html>
